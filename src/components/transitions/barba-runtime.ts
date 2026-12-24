@@ -1,6 +1,7 @@
 "use client";
 
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { pauseScroll, resumeScroll } from "@/lib/smooth-scroll";
 import { setCovered } from "@/lib/transition-state";
 
 /**
@@ -75,6 +76,7 @@ export async function initBarba(els: Elements) {
         name: "curtain",
         async beforeLeave() {
           elements!.label.textContent = job?.label ?? "";
+          pauseScroll();
         },
         async leave() {
           const { curtain, label } = elements!;
@@ -92,6 +94,7 @@ export async function initBarba(els: Elements) {
           // New page is mounted; make sure it starts at the top before the curtain lifts.
           window.scrollTo(0, 0);
           ScrollTrigger.clearScrollMemory?.();
+          resumeScroll();
         },
         async enter() {
           const { curtain, label } = elements!;
@@ -134,5 +137,6 @@ export async function runTransition(next: TransitionJob) {
   } finally {
     job = null;
     setCovered(false);
+    resumeScroll(); // also when a transition fails part-way
   }
 }

@@ -21,6 +21,11 @@ export default function Intro() {
               Nasar Al Masa is the sole supplier of FUJI Universal elevators and escalators in the Gulf, and the
               authorised supplier and installer of GAMI air conditioning, built for UAE summers.
             </p>
+            <p className="t-body mt-5 text-smoke">
+              The same company plans the system, installs it, tests it and looks after it. That applies to a home lift
+              in a villa, chilled water for a tower, or an ageing lift of another make that needs repair. Projects run
+              from Fujairah and Dibba to Dubai.
+            </p>
             <div className="mt-8">
               <ArrowLink href="/about">About the company</ArrowLink>
             </div>
@@ -30,7 +35,7 @@ export default function Intro() {
 
       {/* Full-bleed image, slow parallax */}
       <Media
-        src="/images/hero-section.png"
+        src="/images/hero-section.webp"
         alt="Elevator lobby with a stone-clad core, an escalator behind and a view toward the Dubai skyline"
         ratio="21 / 9"
         mobileRatio="4 / 5"

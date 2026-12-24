@@ -51,7 +51,7 @@ export default function Header() {
       >
         <div className="gutter flex h-[4.5rem] items-center justify-between md:h-20">
           <Link href="/" aria-label="Nasar Al Masa — home">
-            <Logo size={34} />
+            <Logo size={34} preload />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">

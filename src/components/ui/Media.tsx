@@ -20,8 +20,8 @@ type Props = {
   hover?: boolean;
   /** object-position for the image, e.g. "70% 50%" */
   position?: string;
-  /** "contain" for cut-out equipment shots on white: multiplies onto the stone background */
-  fit?: "cover" | "contain";
+  /** "contain": equipment on white, multiplied onto the stone background. "cutout": transparent image, no blending */
+  fit?: "cover" | "contain" | "cutout";
   className?: string;
 };
 
@@ -61,10 +61,11 @@ export default function Media({
             alt={alt}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={priority}
             style={position ? { objectPosition: position } : undefined}
             className={cn(
-              fit === "contain" ? "object-contain p-[7%] mix-blend-multiply" : "object-cover",
+              fit === "cover" ? "object-cover" : "object-contain p-[7%]",
+              fit === "contain" && "mix-blend-multiply",
               hover && "transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]",
             )}
           />

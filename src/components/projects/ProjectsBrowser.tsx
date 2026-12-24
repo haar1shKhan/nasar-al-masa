@@ -76,13 +76,13 @@ export default function ProjectsBrowser({ projects }: { projects: Project[] }) {
                 i % 2 === 0 ? "md:col-start-1" : "md:col-start-7 md:mt-28",
               )}
             >
-              <ProjectTile project={project} ratio={i % 2 === 0 ? "4 / 5" : "5 / 4"} reveal={false} />
+              <ProjectTile project={project} ratio={i % 2 === 0 ? "4 / 5" : "5 / 4"} reveal={false} headingAs="h2" />
             </div>
           ))}
         </div>
       ) : (
         <p className="t-body-lg mt-16 text-smoke md:mt-24">
-          Swimming pool projects will be added here.
+          No swimming pool projects are published yet. Contact the team to discuss a pool for your site.
         </p>
       )}
     </section>

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import JsonLd from "@/components/ui/JsonLd";
+import { businessJsonLd, siteUrl } from "@/lib/seo";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
 import TransitionProvider from "@/components/transitions/TransitionProvider";
 import PageAnimations from "@/components/transitions/PageAnimations";
+import SmoothScroll from "@/components/transitions/SmoothScroll";
 
 const sans = Inter_Tight({
   subsets: ["latin"],
@@ -19,14 +22,14 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nasaralmasa.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Nasar Al Masa | Elevators, Escalators & HVAC, UAE",
     template: "%s | Nasar Al Masa",
   },
   description:
     "Nasar Al Masa supplies, installs and maintains elevators, escalators and HVAC systems across the UAE. Sole supplier of FUJI Universal in the Gulf; authorised supplier and installer of GAMI air conditioning.",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo-192.png" },
 };
 
 export const viewport: Viewport = {
@@ -44,8 +47,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main>{children}</main>
         <Footer />
+        <SmoothScroll />
         <TransitionProvider />
         <PageAnimations />
+        <JsonLd data={businessJsonLd} />
       </body>
     </html>
   );

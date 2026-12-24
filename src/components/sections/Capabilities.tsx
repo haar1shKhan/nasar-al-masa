@@ -5,23 +5,27 @@ import RowList from "@/components/ui/RowList";
 const capabilities = [
   {
     title: "Supply",
-    text: "FUJI Universal elevators and escalators, and GAMI chillers, air handling units, fan coil units, rooftop packaged units and ducted split units.",
+    text: "FUJI Universal elevators and escalators, and GAMI chillers, air handling units, fan coil units, rooftop units and split systems, selected for the building instead of from a fixed list.",
+  },
+  {
+    title: "System design",
+    text: "Lift traffic, shaft dimensions, cooling loads and space limits are reviewed before equipment is chosen.",
   },
   {
     title: "Installation",
-    text: "Elevators, escalators and HVAC systems installed to the building's requirements. HVAC systems are tested and commissioned.",
+    text: "Lifts and escalators are installed under a strict quality assurance process. HVAC systems are tested and commissioned before handover.",
   },
   {
     title: "Modernisation",
-    text: "Upgrades to existing lifts by a dedicated team of experienced engineers.",
+    text: "A dedicated team of engineers upgrades older lifts, from drives and car interiors to rescue devices and access control.",
   },
   {
-    title: "Maintenance",
-    text: "Lifts of all major brands, including Kone, Mitsubishi, Otis, Schindler and Hitachi, and air-conditioning systems from any manufacturer.",
+    title: "Maintenance and repair",
+    text: "Lifts of all major brands, including Kone, Mitsubishi, Otis, Schindler and Hitachi, and air-conditioning systems from any manufacturer. The fault is fixed first; the cause is analysed afterwards.",
   },
   {
     title: "Project management",
-    text: "Contract and project management across residential, commercial and industrial work.",
+    text: "One point of contact for programme, procurement and site coordination on residential, commercial and industrial work.",
   },
 ];
 

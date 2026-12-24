@@ -34,10 +34,12 @@ export default function ServiceEntry({
   service,
   layout,
   className,
+  headingAs: Heading = "h3",
 }: {
   service: Service;
   layout: ServiceLayout;
   className?: string;
+  headingAs?: "h2" | "h3";
 }) {
   const l = layouts[layout];
   return (
@@ -57,10 +59,10 @@ export default function ServiceEntry({
       </div>
       <div data-reveal="fade" className={cn("col-span-12", l.text)}>
         <p className="eyebrow opacity-50">{service.number}</p>
-        <h3 className="t-title mt-5">{service.title}</h3>
+        <Heading className="t-title mt-5">{service.title}</Heading>
         <p className="t-body mt-5 text-smoke">{service.summary}</p>
         <div className="mt-8">
-          <ArrowCue>{service.comingSoon ? "Read more" : "View service"}</ArrowCue>
+          <ArrowCue>{service.comingSoon ? "Read more" : `Explore ${service.title}`}</ArrowCue>
         </div>
       </div>
     </Link>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { company } from "@/data/company";
 import { generalEnquiry } from "@/lib/contact";
+import { pauseScroll, resumeScroll } from "@/lib/smooth-scroll";
 import { NAV_LINKS } from "./links";
 
 export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -24,6 +25,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
 
     if (open) {
       document.documentElement.style.overflow = "hidden";
+      pauseScroll();
       gsap.set(el, { visibility: "visible" });
       gsap
         .timeline({ defaults: { ease: "power3.inOut" } })
@@ -50,6 +52,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     first.current = false;
     return () => {
       document.documentElement.style.overflow = "";
+      if (open) resumeScroll();
     };
   }, [open]);
 

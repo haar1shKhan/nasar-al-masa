@@ -60,6 +60,9 @@ function Meta({ project, index }: { project: Project; index: number }) {
           </div>
         ))}
       </dl>
+      {project.description && (
+        <p className="mt-6 text-[0.9375rem] leading-relaxed text-smoke">{project.description}</p>
+      )}
       <div className="mt-8">
         <ArrowCue>View Project</ArrowCue>
       </div>

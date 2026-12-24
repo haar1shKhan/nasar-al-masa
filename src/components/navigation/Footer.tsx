@@ -15,7 +15,7 @@ export default function Footer() {
             <Logo size={44} />
           </Link>
           <p className="mt-6 max-w-xs text-[0.9375rem] leading-relaxed text-bone/60">
-            Elevators, escalators and HVAC. Supply and installation across the UAE.
+            Elevators, escalators and HVAC systems. Design, supply, installation, repair and maintenance in Fujairah, Dubai and across the UAE.
           </p>
         </div>
 
@@ -58,7 +58,11 @@ export default function Footer() {
                 {company.email}
               </a>
             </li>
-            <li className="text-bone/60">{company.phone}</li>
+            <li>
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="opacity-80 transition-opacity hover:opacity-100">
+                {company.phone}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

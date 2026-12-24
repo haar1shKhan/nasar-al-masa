@@ -5,21 +5,23 @@ import { cn } from "@/lib/cn";
 export default function Logo({
   size = 32,
   showName = true,
+  preload = false,
   className,
 }: {
   size?: number;
   showName?: boolean;
+  preload?: boolean;
   className?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>
       <Image
-        src="/images/logo.png"
+        src="/images/logo-192.png"
         alt=""
         width={size}
         height={size}
         sizes={`${size}px`}
-        priority
+        preload={preload}
         className="shrink-0"
         style={{ width: size, height: size }}
       />

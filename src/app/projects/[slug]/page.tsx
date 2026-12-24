@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Media from "@/components/ui/Media";
+import ArrowLink from "@/components/ui/ArrowLink";
 import RelatedProjects from "@/components/projects/RelatedProjects";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { categoryLabel, getProject, projects, projectsByCategory } from "@/data/projects";
@@ -19,12 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
-    title: project.title,
-    description:
-      project.description ??
-      `${categoryLabel[project.category]} project${project.location ? ` in ${project.location}` : ""} by Nasar Al Masa.`,
-  };
+  const city = project.location?.replace(/, UAE$/, "").split(", ").pop();
+  const kind = project.manufacturerReference ? "GAMI HVAC Reference" : "Elevator Project";
+  return pageMetadata({
+    title: `${project.title}: ${kind}${city ? ` in ${city}` : ""}`,
+    description: `${project.description ?? project.title} ${
+      project.manufacturerReference ? "A GAMI equipment reference." : "Supplied and installed by Nasar Al Masa."
+    }`,
+    path: `/projects/${project.slug}`,
+    image: project.coverImage ? { url: project.coverImage, alt: project.title } : undefined,
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
@@ -40,6 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       ["Year", project.year],
       ["Client", project.client],
       ["Consultant", project.consultant],
+      ["Source", project.manufacturerReference ? "GAMI project reference list" : undefined],
     ] as [string, string | undefined][]
   ).filter(([, v]) => v);
 
@@ -48,6 +56,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
       <header className="gutter pb-section-sm pt-36 md:pt-52">
         <p className="eyebrow">
           <Link href="/projects" className="opacity-50 transition-opacity hover:opacity-100">
@@ -74,9 +88,19 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             ))}
           </dl>
           {project.description && (
-            <p data-reveal="fade" data-delay="0.1" className="t-body-lg col-span-12 text-smoke md:col-span-5 md:col-start-7">
-              {project.description}
-            </p>
+            <div data-reveal="fade" data-delay="0.1" className="col-span-12 md:col-span-5 md:col-start-7">
+              <p className="t-body-lg text-smoke">{project.description}</p>
+              {project.detail && <p className="t-body mt-5 text-smoke">{project.detail}</p>}
+              {project.equipment && (
+                <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+                  {project.equipment.map((e) => (
+                    <ArrowLink key={e.href} href={e.href}>
+                      {e.label}
+                    </ArrowLink>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </header>

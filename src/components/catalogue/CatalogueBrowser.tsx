@@ -82,10 +82,11 @@ export default function CatalogueBrowser({
       <div ref={body} className="space-y-section-sm pt-16 md:pt-24">
         {groups.map((group) => (
           <div key={group.key}>
+            {filter !== "all" && <h2 className="sr-only">{group.label}</h2>}
             {filter === "all" && (
               <div className="mb-12 flex items-baseline justify-between gap-6 md:mb-16">
                 <h2 className="t-title">{group.label}</h2>
-                <p className="eyebrow hidden text-smoke sm:block">{group.blurb}</p>
+                <p className="hidden max-w-md text-[0.9375rem] leading-relaxed text-smoke sm:block">{group.blurb}</p>
               </div>
             )}
             <div className="grid-12 gap-y-16 md:gap-y-24">

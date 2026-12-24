@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/ui/JsonLd";
+import PlainList from "@/components/ui/PlainList";
+import RowList from "@/components/ui/RowList";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Eyebrow from "@/components/ui/Eyebrow";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Media from "@/components/ui/Media";
 import ProductTile from "@/components/catalogue/ProductTile";
 import { categoryName, getProduct, products, productsByCategory } from "@/data/products";
+import { productDetails } from "@/data/product-details";
 import { productEnquiry } from "@/lib/contact";
 
 type Params = { slug: string };
@@ -20,10 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return {
-    title: product.name,
-    description: product.description ?? `${product.name} supplied by Nasar Al Masa.`,
-  };
+  return pageMetadata({
+    title: productDetails[slug]?.seoTitle ?? product.name,
+    description: `${product.description ?? product.name} Supplied by Nasar Al Masa in the UAE.`,
+    path: `/catalogue/${product.slug}`,
+    // Transparent cutouts preview badly on dark chat backgrounds, so those pages use the default image
+    image: product.image && product.imageFit !== "cutout" ? { url: product.image, alt: product.name } : undefined,
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
@@ -34,9 +42,16 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const enquiry = productEnquiry(product.name, product.model);
   const category = categoryName(product.category);
   const gallery = (product.images ?? []).filter((src) => src !== product.image);
-  const related = productsByCategory(product.category)
-    .filter((p) => p.slug !== product.slug)
-    .slice(0, 3);
+  const detail = productDetails[product.slug];
+  const related = detail
+    ? detail.related.map(getProduct).filter((p) => p !== undefined)
+    : productsByCategory(product.category)
+        .filter((p) => p.slug !== product.slug)
+        .slice(0, 3);
+  const serviceLink =
+    product.category === "hvac"
+      ? { href: "/services/hvac", label: "HVAC services" }
+      : { href: "/services/elevators-escalators", label: "Elevator and escalator services" };
   const meta = (
     [
       ["Category", category],
@@ -47,6 +62,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Catalogue", path: "/catalogue" },
+          { name: product.name, path: `/catalogue/${product.slug}` },
+        ])}
+      />
       {/* Header */}
       <header className="gutter pb-section-sm pt-36 md:pt-48">
         <p className="eyebrow">
@@ -101,10 +122,29 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </div>
       </header>
 
+      {detail && (
+        <section className="gutter py-section-sm">
+          <div className="grid-12 gap-y-10">
+            <Eyebrow as="h2" className="col-span-12 md:col-span-3">
+              Overview
+            </Eyebrow>
+            <div className="col-span-12 space-y-6 md:col-span-9">
+              {detail.overview.map((p, i) => (
+                <p key={i} data-reveal="fade" className={i === 0 ? "t-body-lg" : "t-body text-smoke"}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Technical information — only what exists */}
       <section className="gutter py-section-sm">
         <div className="grid-12 gap-y-10">
-          <Eyebrow className="col-span-12 md:col-span-3">Technical information</Eyebrow>
+          <Eyebrow as="h2" className="col-span-12 md:col-span-3">
+            Technical information
+          </Eyebrow>
           <div className="col-span-12 md:col-span-9">
             {product.specifications && product.specifications.length > 0 ? (
               <dl className="border-t hairline">
@@ -116,11 +156,34 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 ))}
               </dl>
             ) : (
-              <p className="t-body-lg text-smoke">Technical details for this product are available on enquiry.</p>
+              <p className="t-body-lg text-smoke">Load, dimensions and speed are set for each project. Send your building details and the specification is confirmed with the quotation.</p>
             )}
           </div>
         </div>
       </section>
+
+      {detail && (
+        <section className="bg-stone">
+          <div className="gutter py-section-sm">
+            <Eyebrow as="h2" className="mb-10">
+              Features and benefits
+            </Eyebrow>
+            <RowList items={detail.features} />
+            <PlainList heading="Applications" items={detail.applications} className="mt-section-sm" />
+            <div className="grid-12 mt-section-sm gap-y-8">
+              <Eyebrow as="h2" className="col-span-12 md:col-span-3">
+                Installation and service
+              </Eyebrow>
+              <div data-reveal="fade" className="col-span-12 md:col-span-8 md:col-start-5">
+                <p className="t-body-lg">{detail.service}</p>
+                <div className="mt-8">
+                  <ArrowLink href={serviceLink.href}>{serviceLink.label}</ArrowLink>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Gallery — only when more than the cover image exists */}
       {gallery.length > 0 && (
@@ -140,7 +203,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       {related.length > 0 && (
         <section className="gutter border-t hairline py-section">
           <div className="grid-12 mb-16 items-end gap-y-8 md:mb-24">
-            <Eyebrow className="col-span-12 md:col-span-3">More {category}</Eyebrow>
+            <Eyebrow as="h2" className="col-span-12 md:col-span-3">
+              Related products
+            </Eyebrow>
             <div className="col-span-12 md:col-span-3 md:col-start-10 md:justify-self-end">
               <ArrowLink href={`/catalogue?category=${product.category}`}>View all</ArrowLink>
             </div>

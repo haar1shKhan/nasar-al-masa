@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Eyebrow from "@/components/ui/Eyebrow";
+import PlainList from "@/components/ui/PlainList";
 import { Arrow } from "@/components/ui/ArrowLink";
 import { company } from "@/data/company";
 import { generalEnquiry } from "@/lib/contact";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Nasar Al Masa by WhatsApp or email.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact: Request a Quotation or Service Visit",
+  description:
+    "Contact Nasar Al Masa by WhatsApp, phone or email for elevator, escalator and HVAC quotations, maintenance and repairs. Offices in Muteena and Deira, Dubai.",
+  path: "/contact",
+});
 
 function Route({ label, value, href, external }: { label: string; value: string; href: string; external?: boolean }) {
   return (
@@ -35,8 +39,8 @@ export default function ContactPage() {
           Talk to Nasar Al Masa.
         </h1>
         <p data-reveal="fade" className="t-body-lg mt-12 text-smoke md:mt-16">
-          The quickest way to reach the team is WhatsApp. Send the project location and what you need, and we will
-          reply there.
+          The quickest way to reach the team is WhatsApp. Send the project location and what you need, whether that is a
+          new installation, a repair or a maintenance contract, and we will reply there.
         </p>
       </header>
 
@@ -49,7 +53,9 @@ export default function ContactPage() {
 
       <section className="gutter pb-section">
         <div className="grid-12 gap-y-12">
-          <Eyebrow className="col-span-12 md:col-span-3">Offices</Eyebrow>
+          <Eyebrow as="h2" className="col-span-12 md:col-span-3">
+            Offices
+          </Eyebrow>
           <div className="col-span-12 grid gap-12 sm:grid-cols-2 md:col-span-8 md:col-start-5">
             {company.offices.map((o) => (
               <div key={o.label} data-reveal="fade">
@@ -76,6 +82,18 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+        <PlainList
+          heading="Useful to include"
+          className="mt-section-sm"
+          items={[
+            "Building type and location",
+            "Drawings or site photographs",
+            "Lifts: number of stops and shaft size",
+            "Lifts: people, beds, goods or vehicles carried",
+            "HVAC: floor area and how it is used",
+            "Service: brand, model and fault",
+          ]}
+        />
       </section>
     </>
   );

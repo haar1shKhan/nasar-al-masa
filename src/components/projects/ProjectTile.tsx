@@ -10,6 +10,7 @@ export default function ProjectTile({
   mobileRatio,
   className,
   reveal = true,
+  headingAs: Heading = "h3",
 }: {
   project: Project;
   ratio?: string;
@@ -17,6 +18,7 @@ export default function ProjectTile({
   className?: string;
   /** Set false for tiles that mount after the page has loaded (filtered lists) */
   reveal?: boolean;
+  headingAs?: "h2" | "h3";
 }) {
   return (
     <Link href={`/projects/${project.slug}`} className={`group block ${className ?? ""}`}>
@@ -30,7 +32,7 @@ export default function ProjectTile({
       />
       <div className="mt-6 transition-transform duration-700 ease-out md:group-hover:translate-x-1">
         <p className="eyebrow text-smoke">{categoryLabel[project.category]}</p>
-        <h3 className="t-sub mt-3">{project.title}</h3>
+        <Heading className="t-sub mt-3">{project.title}</Heading>
         <p className="mt-2 text-[0.9375rem] text-smoke">
           {[project.location, project.scope].filter(Boolean).join(" · ")}
         </p>
